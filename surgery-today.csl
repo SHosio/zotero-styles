@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Surgery Today</title>
+    <title-short>Surg Today</title-short>
+    <id>http://www.zotero.org/styles/surgery-today</id>
+    <link href="http://www.zotero.org/styles/surgery-today" rel="self"/>
+    <link href="http://www.zotero.org/styles/springer-basic-brackets" rel="template"/>
+    <link href="https://link.springer.com/journal/595/submission-guidelines" rel="documentation"/>
+    <author>
+      <name>Claude</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
+    <issn>0941-1291</issn>
+    <eissn>1436-2813</eissn>
+    <summary>Citation style for Surgery Today, a Springer journal. Numeric Vancouver-style with brackets.</summary>
+    <updated>2026-03-14T12:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <locale>
+    <terms>
+      <term name="et-al">et al</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name sort-separator=" " initialize-with="" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="always"/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name sort-separator=" " initialize-with="" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="always"/>
+      <label form="long" prefix=", "/>
+    </names>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short" strip-periods="true"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+  <macro name="accessed-date">
+    <date variable="accessed">
+      <date-part prefix="Accessed " name="day" suffix=" "/>
+      <date-part name="month" form="short" suffix=" " strip-periods="true"/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <text macro="title"/>
+      </group>
+      <choose>
+        <!-- Journal article
+             Mulford DK, Dawson AE. Atypia in fine-needle aspiration cytology... Acta Cytol. 1994; 38:9–17. -->
+        <if type="article-journal">
+          <choose>
+            <if variable="page volume" match="any">
+              <group prefix=". ">
+                <text variable="container-title" form="short" strip-periods="true" suffix=". "/>
+                <text macro="year" suffix="; "/>
+                <text variable="volume" suffix=":"/>
+                <text variable="page"/>
+              </group>
+            </if>
+            <else>
+              <!-- Article by DOI only
+                   Mitchell AJ, Vaze A, Rao S. Clinical diagnosis of depression... Lancet. 2009; doi: 10.1016/... -->
+              <group prefix=". ">
+                <text variable="container-title" form="short" strip-periods="true" suffix=". "/>
+                <text macro="year" suffix="; "/>
+                <text prefix="doi: " variable="DOI"/>
+              </group>
+            </else>
+          </choose>
+        </if>
+        <!-- Book chapter / conference paper
+             Wyatt JI. Helicobacter pylori, duodenitis and duodenal ulceration.
+             In: Rathbone BJ, Heatley RV, editors. Helicobacter pylori and gastroduodenal disease.
+             2nd ed. Oxford: Blackwell; 1992. p. 140–9. -->
+        <else-if type="chapter paper-conference" match="any">
+          <group prefix=". " delimiter=". ">
+            <group delimiter=" ">
+              <text term="in" text-case="capitalize-first" suffix=":"/>
+              <text macro="editor" suffix="."/>
+            </group>
+            <group delimiter=". ">
+              <text variable="container-title"/>
+              <text macro="edition"/>
+            </group>
+          </group>
+          <group prefix=". " delimiter="; ">
+            <group delimiter=": ">
+              <text variable="publisher-place"/>
+              <text variable="publisher"/>
+            </group>
+            <text macro="year"/>
+          </group>
+          <group prefix=". ">
+            <label variable="page" form="short" strip-periods="true" suffix=" "/>
+            <text variable="page"/>
+          </group>
+        </else-if>
+        <!-- Book
+             Watanabe H, Jass JR, Sobin LH. Histopathological typing of oesophageal and gastric tumours,
+             2nd ed. Berlin Heidelberg New York: Springer; 1990. p. 23. -->
+        <else-if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+          <choose>
+            <if variable="edition">
+              <text prefix=", " macro="edition"/>
+            </if>
+          </choose>
+          <group prefix=". " delimiter="; ">
+            <group delimiter=": ">
+              <text variable="publisher-place"/>
+              <text variable="publisher"/>
+            </group>
+            <text macro="year"/>
+          </group>
+          <group prefix=". ">
+            <label variable="page" form="short" strip-periods="true" suffix=" "/>
+            <text variable="page"/>
+          </group>
+        </else-if>
+        <!-- Web page
+             Doe J. Title of subordinate document. In: The dictionary of substances and their effects.
+             Royal Society of Chemistry. 1999. http://www.rsc.org/dose/... Accessed 15 Jan 1999. -->
+        <else-if type="webpage post-weblog" match="any">
+          <group prefix=". " delimiter=". ">
+            <text prefix="In: " variable="container-title" form="short"/>
+            <text macro="year"/>
+            <text variable="URL"/>
+            <text macro="accessed-date"/>
+          </group>
+        </else-if>
+        <!-- Dissertation -->
+        <else-if type="thesis">
+          <group prefix=". " delimiter=", ">
+            <text variable="genre" text-case="capitalize-first"/>
+            <text variable="publisher"/>
+          </group>
+        </else-if>
+        <!-- Fallback -->
+        <else>
+          <group prefix=". ">
+            <text variable="container-title" form="short" suffix=". "/>
+            <text macro="year" suffix="; "/>
+            <text variable="volume" suffix=":"/>
+            <text variable="page"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
