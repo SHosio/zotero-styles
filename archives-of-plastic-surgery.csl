@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Archives of Plastic Surgery</title>
+    <title-short>Arch Plast Surg</title-short>
+    <id>http://www.zotero.org/styles/archives-of-plastic-surgery</id>
+    <link href="http://www.zotero.org/styles/archives-of-plastic-surgery" rel="self"/>
+    <link href="http://www.zotero.org/styles/surgery-today" rel="template"/>
+    <link href="https://mc.manuscriptcentral.com/archplastsurg" rel="documentation"/>
+    <author>
+      <name>Claude</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
+    <summary>Citation style for Archives of Plastic Surgery (Thieme). AMA-numeric Vancouver-style with square brackets, up to three authors then et al., NLM journal abbreviations.</summary>
+    <updated>2026-05-22T12:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <locale>
+    <terms>
+      <term name="et-al">et al</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name sort-separator=" " initialize-with="" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="always"/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name sort-separator=" " initialize-with="" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="always"/>
+      <label form="long" prefix=", "/>
+    </names>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short" strip-periods="true"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+  <macro name="accessed-date">
+    <date variable="accessed">
+      <date-part name="year" suffix=" "/>
+      <date-part name="month" form="short" suffix=" " strip-periods="true"/>
+      <date-part name="day"/>
+    </date>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography et-al-min="4" et-al-use-first="3" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <text macro="title"/>
+      </group>
+      <choose>
+        <!-- Journal article
+             Lee MC, Lee DW, Rah DK, et al. Reconstruction of a total soft palatal defect... Arch Plast Surg 2012;39:25-30. -->
+        <if type="article-journal">
+          <choose>
+            <if variable="page volume" match="any">
+              <group prefix=". ">
+                <text variable="container-title" form="short" strip-periods="true" suffix=" "/>
+                <text macro="year" suffix=";"/>
+                <text variable="volume" suffix=":"/>
+                <text variable="page"/>
+              </group>
+            </if>
+            <else>
+              <!-- Article by DOI only (e-pub ahead of print)
+                   Chang CC, Allori AC, Wang E, et al. A quantitative 3D analysis... Plast Reconstr Surg 2011;doi:10.1097/PRS.0b013e31823aea5b. -->
+              <group prefix=". ">
+                <text variable="container-title" form="short" strip-periods="true" suffix=" "/>
+                <text macro="year" suffix=";"/>
+                <text prefix="doi:" variable="DOI"/>
+              </group>
+            </else>
+          </choose>
+        </if>
+        <!-- Book chapter / conference paper
+             Thorne CH. Otoplasty and ear reconstruction. In: Thorne CH, Bartlett SP, Beasley RW, et al., editors.
+             Grabb and Smith's plastic surgery. 6th ed. New York: Lippincott Williams & Wilkins; 2006. p. 304-24. -->
+        <else-if type="chapter paper-conference" match="any">
+          <group prefix=". " delimiter=". ">
+            <group delimiter=" ">
+              <text term="in" text-case="capitalize-first" suffix=":"/>
+              <text macro="editor" suffix="."/>
+            </group>
+            <group delimiter=". ">
+              <text variable="container-title"/>
+              <text macro="edition"/>
+            </group>
+          </group>
+          <group prefix=". " delimiter="; ">
+            <group delimiter=": ">
+              <text variable="publisher-place"/>
+              <text variable="publisher"/>
+            </group>
+            <text macro="year"/>
+          </group>
+          <group prefix=". ">
+            <label variable="page" form="short" strip-periods="true" suffix=" "/>
+            <text variable="page"/>
+          </group>
+        </else-if>
+        <!-- Book
+             Weinzweig J. Plastic surgery secrets plus. Philadelphia: Mosby Elsevier; 2010. -->
+        <else-if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+          <choose>
+            <if variable="edition">
+              <text prefix=". " macro="edition"/>
+            </if>
+          </choose>
+          <group prefix=". " delimiter="; ">
+            <group delimiter=": ">
+              <text variable="publisher-place"/>
+              <text variable="publisher"/>
+            </group>
+            <text macro="year"/>
+          </group>
+          <group prefix=". ">
+            <label variable="page" form="short" strip-periods="true" suffix=" "/>
+            <text variable="page"/>
+          </group>
+        </else-if>
+        <!-- Web page
+             American Society of Plastic Surgeons (ASPS). Plastic surgery statistics [Internet].
+             Arlington Heights, IL: ASPS; c2019 [cited 2019 Aug 1]. Available from: https://... -->
+        <else-if type="webpage post-weblog" match="any">
+          <text value="[Internet]" prefix=" "/>
+          <group prefix=". " delimiter=". ">
+            <group delimiter=" ">
+              <group delimiter="; ">
+                <group delimiter=": ">
+                  <text variable="publisher-place"/>
+                  <text variable="publisher"/>
+                </group>
+                <text macro="year" prefix="c"/>
+              </group>
+              <text macro="accessed-date" prefix="[cited " suffix="]"/>
+            </group>
+            <text variable="URL" prefix="Available from: "/>
+          </group>
+        </else-if>
+        <!-- Dissertation -->
+        <else-if type="thesis">
+          <group prefix=". " delimiter=", ">
+            <text variable="genre" text-case="capitalize-first"/>
+            <text variable="publisher"/>
+          </group>
+        </else-if>
+        <!-- Fallback -->
+        <else>
+          <group prefix=". ">
+            <text variable="container-title" form="short" suffix=" "/>
+            <text macro="year" suffix=";"/>
+            <text variable="volume" suffix=":"/>
+            <text variable="page"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

@@ -1,3 +1,5 @@
 .claude/
 *.html
+*.pdf
+*.docx
 .DS_Store
